@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PustakaLentera | Perpustakaan Digital Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#F0F4FF;--card:#FFFFFF;--text:#0F172A;--text-light:#64748B;--border:#E2E8F0;
+      --accent:#6366F1;--accent2:#8B5CF6;--accent3:#EC4899;--accent-light:#EEF2FF;
+      --accent-glow:rgba(99,102,241,0.25);--accent-glow2:rgba(139,92,246,0.2);
+      --success:#10B981;--warning:#F59E0B;--danger:#EF4444;--info:#3B82F6;
+      --radius:24px;--shadow:0 20px 60px -15px rgba(0,0,0,0.07);
+      --transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-theme="dark"]{
+      --bg:#0B1120;--card:#151D30;--text:#F1F5F9;--text-light:#94A3B8;--border:#1E293B;
+      --accent-light:rgba(99,102,241,0.08);--accent-glow:rgba(99,102,241,0.12);
+      --accent-glow2:rgba(139,92,246,0.1);--shadow:0 20px 60px -15px rgba(0,0,0,0.4);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);transition:background 0.4s,color 0.4s;line-height:1.6;overflow-x:hidden;font-size:16px}
+    ::selection{background:var(--accent);color:#fff}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float1{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(-3deg)}}
+    @keyframes float2{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-28px) rotate(2deg)}}
+    @keyframes float3{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-18px) rotate(7deg)}}
+    @keyframes scaleIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+    @keyframes pulse-ring{0%{transform:scale(0.8);opacity:1}100%{transform:scale(2.5);opacity:0}}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes blob{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+    @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    @keyframes heart-pop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+    /* ===== NAVBAR ===== */
+    .navbar{position:fixed;top:0;width:100%;z-index:100;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:var(--transition);border-bottom:1px solid transparent}
+    .navbar.scrolled{background:rgba(240,244,255,0.8);backdrop-filter:blur(20px) saturate(1.8);border-bottom-color:var(--border)}
+    [data-theme="dark"] .navbar.scrolled{background:rgba(11,17,32,0.8)}
+    .logo{font-size:1.55rem;font-weight:800;background:linear-gradient(135deg,#6366F1,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;transition:var(--transition);letter-spacing:-0.5px}
+    .logo:hover{filter:brightness(1.1)}
+    .nav-links{display:flex;gap:4px}
+    .nav-links a{text-decoration:none;color:var(--text-light);font-weight:600;font-size:0.92rem;cursor:pointer;transition:var(--transition);padding:8px 18px;border-radius:40px;position:relative}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);background:var(--accent-light)}
+    .user-area{display:flex;gap:12px;align-items:center;position:relative}
+    .theme-toggle,.avatar-btn{width:42px;height:42px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);font-size:1rem}
+    .theme-toggle{background:var(--card);border:1px solid var(--border);color:var(--text)}
+    .avatar-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-weight:800;font-size:1.1rem;box-shadow:0 4px 15px var(--accent-glow)}
+    .theme-toggle:hover,.avatar-btn:hover{transform:scale(1.08);box-shadow:0 4px 20px var(--accent-glow)}
+
+    /* ===== USER MENU ===== */
+    .user-menu{display:none;position:absolute;top:64px;right:0;background:var(--card);border-radius:20px;border:1px solid var(--border);padding:8px;min-width:240px;z-index:101;box-shadow:0 20px 50px -10px rgba(0,0,0,0.15);animation:scaleIn 0.2s ease}
+    .user-menu.active{display:block}
+    .user-menu-header{padding:16px;border-bottom:1px solid var(--border);margin-bottom:4px}
+    .user-menu-header p{font-weight:700;font-size:0.95rem}
+    .user-menu-header small{color:var(--text-light);font-size:0.8rem}
+    .user-menu a{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:12px;cursor:pointer;transition:var(--transition);font-size:0.9rem;color:var(--text);text-decoration:none;font-weight:500}
+    .user-menu a:hover{background:var(--accent-light);color:var(--accent)}
+    .user-menu a.danger{color:var(--danger)}
+    .user-menu a.danger:hover{background:rgba(239,68,68,0.08)}
+
+    /* ===== CONTAINER & PAGES ===== */
+    .container{max-width:1280px;margin:0 auto;padding:0 32px}
+    .page{display:none;padding-top:100px;min-height:100vh}
+    .page.active{display:block;animation:fadeInUp 0.5s ease}
+    .page-footer{height:80px}
+
+    /* ===== HERO ===== */
+    .hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;margin-bottom:0}
+    .hero-bg{position:absolute;inset:0;z-index:0}
+    .hero-blob{position:absolute;filter:blur(90px);opacity:0.5;animation:blob 8s ease-in-out infinite}
+    .hero-blob-1{width:550px;height:550px;background:rgba(99,102,241,0.3);top:-12%;left:-8%;animation-delay:0s}
+    .hero-blob-2{width:450px;height:450px;background:rgba(168,85,247,0.25);bottom:-8%;right:-8%;animation-delay:2s}
+    .hero-blob-3{width:350px;height:350px;background:rgba(236,72,153,0.2);top:40%;left:45%;animation-delay:4s}
+    #heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none}
+    .hero-content{position:relative;z-index:2;display:flex;align-items:center;gap:60px;width:100%;flex-wrap:wrap}
+    .hero-text{flex:1;min-width:300px}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:40px;background:var(--accent-light);color:var(--accent);font-weight:600;font-size:0.85rem;margin-bottom:24px;border:1px solid rgba(99,102,241,0.15)}
+    .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);position:relative}
+    .hero-badge .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);animation:pulse-ring 1.5s infinite}
+    .hero-text h1{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:24px}
+    .hero-text h1 .gradient-text{background:linear-gradient(135deg,#6366F1,#A855F7,#EC4899);background-size:200% 200%;animation:gradient-shift 4s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-text p{color:var(--text-light);font-size:1.15rem;max-width:520px;margin-bottom:36px;line-height:1.75}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+    .hero-stats{display:flex;gap:48px}
+    .hero-stats div{text-align:center}
+    .hero-stats .number{font-size:2.6rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+    .hero-stats .label{font-size:0.82rem;font-weight:500;color:var(--text-light);margin-top:6px}
+    .hero-illustration{flex:1;min-width:320px;position:relative;min-height:420px;display:flex;align-items:center;justify-content:center}
+    .floating-book{position:absolute;width:160px;height:220px;background-size:cover;background-position:center;border-radius:16px;box-shadow:0 25px 60px -12px rgba(0,0,0,0.25);transition:all 0.5s cubic-bezier(0.4,0,0.2,1);overflow:hidden}
+    .floating-book::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent 60%);border-radius:16px}
+    .floating-book:nth-child(4){top:10px;left:10px;animation:float1 6s ease-in-out infinite;z-index:3}
+    .floating-book:nth-child(5){top:50px;right:0;animation:float2 7s ease-in-out infinite;z-index:2}
+    .floating-book:nth-child(6){bottom:20px;left:60px;animation:float3 8s ease-in-out infinite 1s;z-index:1}
+    .floating-book:hover{transform:scale(1.15) rotate(0deg)!important;z-index:10;box-shadow:0 35px 70px -10px rgba(99,102,241,0.35)}
+    .hero-ring{position:absolute;border:1.5px solid rgba(99,102,241,0.1);border-radius:50%;pointer-events:none}
+    .hero-ring-1{width:360px;height:360px;top:50%;left:50%;margin:-180px 0 0 -180px;animation:spin-slow 25s linear infinite}
+    .hero-ring-2{width:470px;height:470px;top:50%;left:50%;margin:-235px 0 0 -235px;animation:spin-slow 35s linear infinite reverse}
+    .hero-ring-3{width:280px;height:280px;top:50%;left:50%;margin:-140px 0 0 -140px;animation:spin-slow 18s linear infinite;border-style:dashed;border-color:rgba(139,92,246,0.12)}
+
+    /* ===== MARQUEE ===== */
+    .marquee-section{padding:20px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card);margin-bottom:0}
+    .marquee-track{display:flex;gap:52px;animation:marquee 35s linear infinite;width:max-content}
+    .marquee-item{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text-light);white-space:nowrap;font-size:0.92rem}
+    .marquee-item i{color:var(--accent);font-size:1rem}
+
+    /* ===== SECTION ===== */
+    .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:16px}
+    .section-title{font-size:1.75rem;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:14px}
+    .section-title .icon-box{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;box-shadow:0 4px 15px var(--accent-glow)}
+
+    /* ===== BUTTONS ===== */
+    .btn{padding:12px 28px;border-radius:50px;font-weight:600;font-size:0.95rem;border:none;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:10px;font-family:inherit;letter-spacing:-0.2px;white-space:nowrap}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;box-shadow:0 4px 15px var(--accent-glow)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px var(--accent-glow);filter:brightness(1.05)}
+    .btn-primary:active{transform:translateY(-1px)}
+    .btn-outline{background:var(--card);border:1.5px solid var(--border);color:var(--text)}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light);transform:translateY(-2px)}
+    .btn-danger{background:var(--danger);color:white;box-shadow:0 4px 15px rgba(239,68,68,0.2)}
+    .btn-danger:hover{filter:brightness(1.1);transform:translateY(-2px)}
+    .btn-sm{padding:8px 18px;font-size:0.82rem;border-radius:40px}
+    .btn-ghost{background:transparent;color:var(--text-light);padding:8px 16px;border-radius:40px;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:0.9rem;transition:var(--transition)}
+    .btn-ghost:hover{color:var(--accent);background:var(--accent-light)}
+
+    /* ===== BOOK GRID ===== */
+    .book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:28px}
+    .book-card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:var(--transition);cursor:pointer;animation:scaleIn 0.5s ease;position:relative}
+    .book-card:hover{transform:translateY(-8px);box-shadow:0 25px 60px -15px rgba(0,0,0,0.12);border-color:rgba(99,102,241,0.3)}
+    [data-theme="dark"] .book-card:hover{box-shadow:0 25px 60px -15px rgba(99,102,241,0.15)}
+    .book-cover{aspect-ratio:3/4;background-size:cover;background-position:center;position:relative;overflow:hidden}
+    .book-cover::after{content:'';position:absolute;bottom:0;left:0;right:0;height:65%;background:linear-gradient(to top,rgba(0,0,0,0.45),transparent);pointer-events:none}
+    .book-cover .cover-badge{position:absolute;top:12px;left:12px;z-index:2;padding:5px 14px;border-radius:40px;font-size:0.72rem;font-weight:700;background:rgba(255,255,255,0.92);color:var(--accent);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.4);letter-spacing:0.3px;text-transform:uppercase}
+    .book-cover .cover-heart{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);font-size:0.85rem;color:#94A3B8}
+    .book-cover .cover-heart:hover{transform:scale(1.15)}
+    .book-cover .cover-heart.active{color:#EC4899;animation:heart-pop 0.3s ease}
+    .book-cover .cover-rating{position:absolute;bottom:12px;left:12px;z-index:2;display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:40px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:white;font-size:0.78rem;font-weight:600}
+    .book-cover .cover-rating i{color:#FBBF24;font-size:0.72rem}
+    .book-info{padding:16px 18px 18px}
+    .book-title{font-size:1rem;font-weight:700;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;letter-spacing:-0.2px}
+    .book-author{font-size:0.82rem;color:var(--text-light);margin-bottom:12px}
+    .book-bottom{display:flex;justify-content:space-between;align-items:center}
+    .status-badge{padding:4px 13px;border-radius:40px;font-size:0.72rem;font-weight:700;letter-spacing:0.2px}
+    .status-tersedia{background:#D1FAE5;color:#059669}
+    .status-dipinjam{background:#FEF3C7;color:#D97706}
+    .status-diproses{background:#DBEAFE;color:#2563EB}
+    [data-theme="dark"] .status-tersedia{background:rgba(16,185,129,0.12);color:#34D399}
+    [data-theme="dark"] .status-dipinjam{background:rgba(245,158,11,0.12);color:#FBBF24}
+    [data-theme="dark"] .status-diproses{background:rgba(59,130,246,0.12);color:#60A5FA}
+
+    /* ===== CARDS ===== */
+    .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:28px;box-shadow:var(--shadow);transition:var(--transition)}
+
+    /* ===== FORM ===== */
+    .form-group{margin-bottom:24px}
+    label{display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;color:var(--text)}
+    input,select,textarea{width:100%;padding:14px 18px;border:1.5px solid var(--border);border-radius:16px;background:var(--bg);color:var(--text);transition:var(--transition);font-size:1rem;font-family:inherit}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-glow)}
+    input::placeholder,textarea::placeholder{color:var(--text-light);opacity:0.6}
+
+    /* ===== SEARCH ===== */
+    .search-wrapper{position:relative;margin:28px 0}
+    .search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:1rem}
+    .search-wrapper input{padding:16px 20px 16px 52px;border-radius:60px;font-size:1rem}
+
+    /* ===== LOGIN PAGE ===== */
+    .login-container{max-width:480px;margin:0 auto;padding:20px 0}
+    .login-card{background:var(--card);border-radius:28px;border:1px solid var(--border);padding:48px 40px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .login-card::before{content:'';position:absolute;top:-80px;right:-80px;width:200px;height:200px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;opacity:0.06;filter:blur(40px)}
+    .login-card::after{content:'';position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;background:linear-gradient(135deg,var(--accent3),var(--accent));border-radius:50%;opacity:0.05;filter:blur(40px)}
+    .login-icon{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:1.9rem;color:white;box-shadow:0 10px 35px var(--accent-glow);position:relative;z-index:1}
+    .login-card h2{font-size:1.7rem;font-weight:800;text-align:center;margin-bottom:8px;letter-spacing:-0.5px;position:relative;z-index:1}
+    .login-card .subtitle{text-align:center;color:var(--text-light);margin-bottom:36px;font-size:0.95rem;position:relative;z-index:1}
+    .demo-link{text-align:center;padding:14px 20px;border-radius:16px;background:var(--accent-light);border:1px solid rgba(99,102,241,0.12);cursor:pointer;transition:var(--transition);font-weight:600;font-size:0.9rem;color:var(--accent);margin-top:20px;position:relative;z-index:1}
+    .demo-link:hover{background:rgba(99,102,241,0.12);transform:translateY(-2px);box-shadow:0 4px 15px var(--accent-glow)}
+    .alt-link{text-align:center;margin-top:28px;color:var(--text-light);font-size:0.95rem;position:relative;z-index:1}
+    .alt-link a{color:var(--accent);cursor:pointer;font-weight:700;text-decoration:none;transition:var(--transition)}
+    .alt-link a:hover{text-decoration:underline}
+
+    /* ===== MODAL ===== */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:3000;visibility:hidden;opacity:0;transition:0.3s;padding:20px}
+    .modal.active{visibility:visible;opacity:1}
+    .modal-content{background:var(--card);border-radius:28px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:36px;animation:fadeInUp 0.35s ease;border:1px solid var(--border);box-shadow:0 30px 80px -20px rgba(0,0,0,0.2)}
+    .detail-cover{width:160px;height:210px;border-radius:18px;background-size:cover;background-position:center;flex-shrink:0;box-shadow:0 15px 40px -10px rgba(0,0,0,0.2)}
+    .review-divider{border-top:1px solid var(--border);margin-top:28px;padding-top:24px}
+
+    /* ===== ADMIN ===== */
+    .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;margin:28px 0}
+    .admin-stat{background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--border);transition:var(--transition)}
+    .admin-stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .admin-stat .stat-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:14px}
+    .admin-stat .stat-num{font-size:2.2rem;font-weight:800;line-height:1}
+    .admin-stat .stat-label{font-size:0.82rem;color:var(--text-light);margin-top:6px;font-weight:500}
+    .borrow-row{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border:1px solid var(--border);border-radius:16px;margin-bottom:12px;background:var(--card);flex-wrap:wrap;gap:14px;transition:var(--transition)}
+    .borrow-row:hover{border-color:rgba(99,102,241,0.25);box-shadow:0 4px 15px rgba(0,0,0,0.04)}
+    .borrow-info strong{font-size:1rem;display:block;margin-bottom:4px}
+    .borrow-info span{font-size:0.82rem;color:var(--text-light)}
+    .borrow-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+    th,td{padding:14px 14px;text-align:left;border-bottom:1px solid var(--border)}
+    th{font-weight:700;font-size:0.78rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.8px;background:var(--bg)}
+    td{font-size:0.92rem}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:var(--accent-light)}
+
+    /* ===== TOAST ===== */
+    .toast-container{position:fixed;bottom:24px;right:24px;z-index:2000;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+    .toast{background:var(--card);border-left:4px solid var(--accent);padding:16px 22px;border-radius:16px;box-shadow:0 15px 40px -10px rgba(0,0,0,0.15);font-size:0.92rem;animation:fadeInUp 0.3s;display:flex;align-items:center;gap:12px;border:1px solid var(--border);pointer-events:auto;max-width:400px}
+    .toast.success{border-left-color:var(--success)}
+    .toast.error{border-left-color:var(--danger)}
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state{text-align:center;padding:80px 20px;color:var(--text-light)}
+    .empty-state i{font-size:3.5rem;display:block;margin-bottom:20px;opacity:0.15}
+    .empty-state p{font-size:1.05rem}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:768px){
+      .navbar{padding:0 20px}
+      .nav-links{display:none}
+      .container{padding:0 20px}
+      .book-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+      .hero-content{flex-direction:column;text-align:center;padding-top:20px}
+      .hero-text p{margin-left:auto;margin-right:auto}
+      .hero-illustration{min-height:300px}
+      .hero-stats{justify-content:center}
+      .hero-actions{justify-content:center}
+      .login-card{padding:36px 24px}
+      .modal-content{padding:24px;border-radius:24px}
+      .detail-cover{width:120px;height:160px}
+      .section-title{font-size:1.4rem}
+      .admin-stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:480px){
+      .book-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+      .book-info{padding:12px 14px 14px}
+      .book-title{font-size:0.9rem}
+      .book-author{font-size:0.78rem}
+      .hero-stats{gap:28px}
+      .hero-stats .number{font-size:2rem}
+      .floating-book{width:120px;height:165px}
+      .admin-stats{grid-template-columns:1fr 1fr;gap:12px}
+      .borrow-row{flex-direction:column;align-items:flex-start}
+      .borrow-actions{width:100%}
+      .borrow-actions input[type="date"]{flex:1}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="logo" onclick="navigate('home')">PustakaLentera</div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="navigate('home')" data-page="home" class="active">Beranda</a>
+      <a onclick="navigate('catalog')" data-page="catalog">Katalog</a>
+      <a id="navLogin" onclick="navigate('login')" data-page="login">Masuk</a>
+      <a id="navRegister" onclick="navigate('register')" data-page="register">Daftar</a>
+      <a id="navHistory" style="display:none" onclick="navigate('history')" data-page="history">Riwayat</a>
+      <a id="navAdmin" style="display:none" onclick="navigate('admin')" data-page="admin">Admin</a>
+    </div>
+    <div class="user-area">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <div id="userAvatar" class="avatar-btn" style="display:none" onclick="toggleUserMenu()" aria-label="User menu">U</div>
+      <div class="user-menu" id="userMenu">
+        <div class="user-menu-header">
+          <p id="userName"></p>
+          <small id="userEmail"></small>
+        </div>
+        <a onclick="navigate('history');closeUserMenu()"><i class="fas fa-clock-rotate-left" style="width:18px;text-align:center"></i> Riwayat Peminjaman</a>
+        <a onclick="showBookmarks();closeUserMenu()"><i class="fas fa-heart" style="width:18px;text-align:center"></i> Buku Favorit</a>
+        <a id="adminMenuItem" style="display:none" onclick="navigate('admin');closeUserMenu()"><i class="fas fa-shield-halved" style="width:18px;text-align:center"></i> Panel Admin</a>
+        <a class="danger" onclick="logout()"><i class="fas fa-right-from-bracket" style="width:18px;text-align:center"></i> Keluar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HOME PAGE ========== -->
+  <div id="homePage" class="page active">
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-blob hero-blob-3"></div>
+      </div>
+      <canvas id="heroCanvas"></canvas>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <span class="dot"></span>
+              Perpustakaan Digital #1
+            </div>
+            <h1>Temukan Dunia<br>Melalui <span class="gradient-text">Halaman Buku</span></h1>
+            <p>Jelajahi ribuan koleksi buku dari berbagai genre, pinjam dengan mudah, beri rating & review, dan nikmati sistem peminjaman modern dengan denda otomatis.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigate('catalog')"><i class="fas fa-compass"></i> Jelajahi Katalog</button>
+              <button class="btn btn-outline" onclick="navigate('register')"><i class="fas fa-user-plus"></i> Daftar Gratis</button>
+            </div>
+            <div class="hero-stats">
+              <div><div class="number" id="statTotalBuku">0</div><div class="label">Total Buku</div></div>
+              <div><div class="number" id="statTersedia">0</div><div class="label">Tersedia</div></div>
+              <div><div class="number" id="statAnggota">0</div><div class="label">Anggota</div></div>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <div class="hero-ring hero-ring-1"></div>
+            <div class="hero-ring hero-ring-2"></div>
+            <div class="hero-ring hero-ring-3"></div>
+            <div class="floating-book" style="background-image:url('https://picsum.photos/seed/pustaka1/320/440')"></div>
+            <div class="floating-book" style="background-image:url('https://picsum.photos/seed/pustaka11/320/440')"></div>
+            <div class="floating-book" style="background-image:url('https://picsum.photos/seed/pustaka7/320/440')"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="fas fa-book-open"></i> Fiksi</span>
+        <span class="marquee-item"><i class="fas fa-microchip"></i> Teknologi</span>
+        <span class="marquee-item"><i class="fas fa-landmark"></i> Sejarah</span>
+        <span class="marquee-item"><i class="fas fa-chart-line"></i> Bisnis</span>
+        <span class="marquee-item"><i class="fas fa-flask"></i> Sains</span>
+        <span class="marquee-item"><i class="fas fa-brain"></i> Pengembangan Diri</span>
+        <span class="marquee-item"><i class="fas fa-palette"></i> Seni</span>
+        <span class="marquee-item"><i class="fas fa-globe"></i> Geografi</span>
+        <span class="marquee-item"><i class="fas fa-heart-pulse"></i> Kesehatan</span>
+        <span class="marquee-item"><i class="fas fa-graduation-cap"></i> Pendidikan</span>
+        <span class="marquee-item"><i class="fas fa-book-open"></i> Fiksi</span>
+        <span class="marquee-item"><i class="fas fa-microchip"></i> Teknologi</span>
+        <span class="marquee-item"><i class="fas fa-landmark"></i> Sejarah</span>
+        <span class="marquee-item"><i class="fas fa-chart-line"></i> Bisnis</span>
+        <span class="marquee-item"><i class="fas fa-flask"></i> Sains</span>
+        <span class="marquee-item"><i class="fas fa-brain"></i> Pengembangan Diri</span>
+        <span class="marquee-item"><i class="fas fa-palette"></i> Seni</span>
+        <span class="marquee-item"><i class="fas fa-globe"></i> Geografi</span>
+        <span class="marquee-item"><i class="fas fa-heart-pulse"></i> Kesehatan</span>
+        <span class="marquee-item"><i class="fas fa-graduation-cap"></i> Pendidikan</span>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top:48px;padding-bottom:20px">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon-box"><i class="fas fa-fire"></i></span> Buku Populer</h2>
+        <button class="btn-ghost" onclick="navigate('catalog')">Lihat Semua <i class="fas fa-arrow-right" style="font-size:0.8rem"></i></button>
+      </div>
+      <div id="popularBooks" class="book-grid"></div>
+    </div>
+    <div class="page-footer"></div>
+  </div>
+
+  <!-- ========== CATALOG PAGE ========== -->
+  <div id="catalogPage" class="page">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon-box"><i class="fas fa-book"></i></span> Katalog Buku</h2>
+        <span style="color:var(--text-light);font-size:0.9rem" id="catalogCount"></span>
+      </div>
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Cari judul, penulis, atau kategori...">
+      </div>
+      <div id="catalogGrid" class="book-grid"></div>
+      <div class="page-footer"></div>
+    </div>
+  </div>
+
+  <!-- ========== HISTORY PAGE ========== -->
+  <div id="historyPage" class="page">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon-box"><i class="fas fa-clock-rotate-left"></i></span> Riwayat Peminjaman Saya</h2>
+      </div>
+      <div id="historyList" class="card"></div>
+      <div class="page-footer"></div>
+    </div>
+  </div>
+
+  <!-- ========== ADMIN PAGE ========== -->
+  <div id="adminPage" class="page">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title"><span class="icon-box"><i class="fas fa-shield-halved"></i></span> Panel Admin</h2>
+      </div>
+      <div id="adminStats" class="admin-stats"></div>
+
+      <div class="section-header" style="margin-top:12px">
+        <h3 style="font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:10px"><i class="fas fa-handshake" style="color:var(--accent)"></i> Manajemen Peminjaman</h3>
+      </div>
+      <div id="borrowRequests"></div>
+
+      <div class="section-header" style="margin-top:36px">
+        <h3 style="font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:10px"><i class="fas fa-books" style="color:var(--accent)"></i> Manajemen Buku</h3>
+        <button class="btn btn-primary btn-sm" onclick="openAddBookModal()"><i class="fas fa-plus"></i> Tambah Buku</button>
+      </div>
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="adminSearch" placeholder="Cari buku untuk diedit atau dihapus...">
+      </div>
+      <div id="adminBooksTable" style="overflow-x:auto;border-radius:20px"></div>
+      <div class="page-footer"></div>
+    </div>
+  </div>
+
+  <!-- ========== LOGIN PAGE ========== -->
+  <div id="loginPage" class="page">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-icon"><i class="fas fa-book-open"></i></div>
+        <h2>Selamat Datang</h2>
+        <p class="subtitle">Masuk ke akun untuk mulai menjelajah koleksi</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="contoh@email.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px;font-size:1rem">
+            <i class="fas fa-arrow-right-to-bracket"></i> Masuk
+          </button>
+        </form>
+        <div class="demo-link" onclick="adminDemoLogin()">
+          <i class="fas fa-shield-halved"></i> Masuk sebagai Demo Admin
+        </div>
+        <div class="alt-link">
+          Belum punya akun? <a onclick="navigate('register')">Daftar sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== REGISTER PAGE ========== -->
+  <div id="registerPage" class="page">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-icon"><i class="fas fa-user-plus"></i></div>
+        <h2>Buat Akun Baru</h2>
+        <p class="subtitle">Bergabung gratis dan mulai pinjam buku sekarang</p>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regName">Nama Lengkap</label>
+            <input id="regName" placeholder="Masukkan nama lengkap" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="contoh@email.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password (min. 6 karakter)</label>
+            <input type="password" id="regPassword" placeholder="Min. 6 karakter" required autocomplete="new-password" minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px;font-size:1rem">
+            <i class="fas fa-user-check"></i> Daftar Sekarang
+          </button>
+        </form>
+        <div class="alt-link">
+          Sudah punya akun? <a onclick="navigate('login')">Masuk di sini</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL ========== -->
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+
+<script>
+/* ============================================================
+   DATA & STATE
+   ============================================================ */
+let books = [];
+let users = [];
+let borrows = [];
+let bookmarks = [];
+let reviews = [];
+let currentUser = null;
+
+/* Simpan semua data ke localStorage */
+function saveAll() {
+  localStorage.setItem('lib_books', JSON.stringify(books));
+  localStorage.setItem('lib_users', JSON.stringify(users));
+  localStorage.setItem('lib_borrows', JSON.stringify(borrows));
+  localStorage.setItem('lib_bookmarks', JSON.stringify(bookmarks));
+  localStorage.setItem('lib_reviews', JSON.stringify(reviews));
+  localStorage.setItem('lib_session', JSON.stringify(currentUser));
+}
+
+/* Muat semua data dari localStorage, isi default jika kosong */
+function loadAll() {
+  books = JSON.parse(localStorage.getItem('lib_books') || '[]');
+  if (books.length === 0) {
+    /* Data default 24 buku nyata */
+    const titles = [
+      'Laskar Pelangi','Bumi Manusia','Filosofi Teras','Sapiens','Atomic Habits',
+      'Deep Work','Sejarah Dunia yang Disembunyikan','Thinking Fast and Slow',
+      'The Lean Startup','Seni Perang','Zero to One','Homo Deus',
+      'Clean Code','The Pragmatic Programmer','Cosmos','A Brief History of Time',
+      'Educated','Dune','1984','Laut Bercerita','Cantik Itu Luka',
+      'Perahu Kertas','Ronggeng Dukuh Paruk','Anak Semua Bangsa'
+    ];
+    const authors = [
+      'Andrea Hirata','Pramoedya Ananta Toer','Henry Manampiring','Yuval Noah Harari','James Clear',
+      'Cal Newport','Jonathan Black','Daniel Kahneman','Eric Ries','Sun Tzu',
+      'Peter Thiel','Yuval Noah Harari','Robert C. Martin','Andrew Hunt','Carl Sagan',
+      'Stephen Hawking','Tara Westover','Frank Herbert','George Orwell','Leila S. Chudori',
+      'Eka Kurniawan','Dee Lestari','Ahmad Tohari','Pramoedya Ananta Toer'
+    ];
+    const cats = [
+      'Fiksi','Fiksi','Pengembangan Diri','Sains','Pengembangan Diri',
+      'Teknologi','Sejarah','Sains','Bisnis','Sejarah',
+      'Bisnis','Sains','Teknologi','Teknologi','Sains',
+      'Sains','Biografi','Fiksi','Fiksi','Fiksi',
+      'Fiksi','Fiksi','Fiksi','Fiksi'
+    ];
+    const years = [2005,1980,2018,2011,2018,2016,2007,2011,2011,-500,2014,2015,2008,1999,1980,1988,2018,1965,1949,2017,2002,2009,1982,1980];
+    const synopsis = [
+      'Kisah inspiratif tentang perjuangan 10 anak di Belitung yang berjuang mendapat pendidikan layak di sekolah miskin yang hampir ditutup.',
+      'Novel epik pertama Tetralogi Buru yang mengisahkan perjalanan Minke, seorang pribumi cerdas di era kolonial Belanda yang berhadapan dengan ketidakadilan.',
+      'Penerapan filsafat Stoikisme untuk kehidupan modern — cara mengendalikan emosi, menghadapi kecemasan, dan menjalani hidup dengan lebih tenang.',
+      'Perjalanan sejarah umat manusia dari evolusi Homo sapiens di Afrika hingga revolusi sains dan teknologi yang mengubah dunia.',
+      'Framework praktis untuk membangun kebiasaan baik dan menghilangkan kebiasaan buruk — bukan dengan motivasi, tapi dengan sistem.',
+      'Strategi dan latihan untuk mencapai fokus mendalam (deep work) di era yang penuh distraksi digital dan multitasking.',
+      'Fakta-fakta sejarah mengejutkan yang tidak diajarkan di sekolah — dari peradaban kuno hingga konspirasi modern.',
+      'Eksplorasi mendalam tentang dua sistem berpikir manusia: System 1 (cepat, intuitif) dan System 2 (lambat, rasional).',
+      'Panduan lengkap membangun startup sukses dengan metodologi Lean — validasi ide, build-measure-learn, dan pivot.',
+      'Teks strategi militer Tiongkok kuno yang tetap relevan untuk bisnis, manajemen, dan pengambilan keputusan modern.',
+      'Catatan Peter Thiel tentang cara membangun perusahaan yang menciptakan hal baru dari nol — bukan meniru yang sudah ada.',
+      'Kelanjutan Sapiens — membahas masa depan spesies manusia: kecerdasan buatan, bioteknologi, dan evolusi menuju "tuhan".',
+      'Panduan definitif menulis kode yang bersih, mudah dibaca, dan mudah dipelihara — wajib baca untuk setiap programmer.',
+      'Kumpulan tips, trik, dan filosofi praktis untuk menjadi programmer yang lebih produktif dan profesional.',
+      'Perjalanan luar biasa Carl Sagan menjelajahi alam semesta — dari atom hingga galaksi, dari Big Bang hingga masa depan.',
+      'Penjelasan Stephen Hawking tentang asal-usul alam semesta, lubang hitam, teori string, dan pencarian teori segala hal.',
+      'Kisah nyata Tara Westover yang tumbuh di keluarga survivalist tanpa pendidikan formal, lalu berhasil masuk universitas ternama.',
+      'Epik fiksi ilmiah tentang politik, agama, ekologi, dan kekuasaan di planet gurun Arrakis — salah satu novel terbesar sepanjang masa.',
+      'Dystopia klasik George Orwell tentang totalitarianisme, pengawasan massal, dan manipulasi kebenaran oleh negara.',
+      'Kisah mengharukan tentang aktivis yang hilang selama era Orde Baru — novel berdasarkan peristiwa nyata 1998.',
+      'Novel magis realisme yang memadukan sejarah Indonesia dengan elemen supranatural — kecantikan, luka, dan identitas.',
+      'Kisah cinta dua jiwa kreatif — Kugy sang penulis dongeng dan Keenan sang pelukis — yang saling mencari jati diri.',
+      'Kehidupan Srintil sebagai ronggeng di desa Dukuh Paruk — antara tradisi, cinta, dan konflik politik 1965.',
+      'Novel kedua Tetralogi Buru — Minke melanjutkan perjuangannya di organisasi Boedi Oetomo dan Sarekat Islam.'
+    ];
+    for (let i = 0; i < 24; i++) {
+      books.push({
+        id: i + 1,
+        title: titles[i],
+        author: authors[i],
+        year: years[i],
+        category: cats[i],
+        status: 'Tersedia',
+        cover: 'https://picsum.photos/seed/pustaka' + (i + 1) + '/300/400',
+        sinopsis: synopsis[i]
+      });
+    }
+  }
+
+  users = JSON.parse(localStorage.getItem('lib_users') || '[]');
+  if (users.length === 0) {
+    users.push({ id: 1, name: 'Administrator', email: 'admin@demo.com', password: 'admin123', isAdmin: true });
+    users.push({ id: 2, name: 'User Biasa', email: 'user@demo.com', password: 'user123', isAdmin: false });
+    saveAll();
+  }
+
+  borrows = JSON.parse(localStorage.getItem('lib_borrows') || '[]');
+  bookmarks = JSON.parse(localStorage.getItem('lib_bookmarks') || '[]');
+  reviews = JSON.parse(localStorage.getItem('lib_reviews') || '[]');
+  currentUser = JSON.parse(localStorage.getItem('lib_session') || 'null');
+
+  /* Hitung denda untuk pengembalian yang belum dihitung */
+  borrows.forEach(function(b) {
+    if (b.returnDate && !b.fineCalculated) {
+      b.fine = calcFine(b.dueDate, b.returnDate);
+      b.fineCalculated = true;
+    }
+  });
+  saveAll();
+}
+
+/* Hitung denda: Rp 2.000 per hari keterlambatan */
+function calcFine(dueDate, returnDate) {
+  if (!dueDate || !returnDate) return 0;
+  var due = new Date(dueDate);
+  var ret = new Date(returnDate);
+  if (ret <= due) return 0;
+  var days = Math.ceil((ret - due) / (1000 * 60 * 60 * 24));
+  return days * 2000;
+}
+
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+function toast(msg, type) {
+  type = type || 'info';
+  var t = document.createElement('div');
+  t.className = 'toast ' + type;
+  var iconMap = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+  var colorMap = { success: 'var(--success)', error: 'var(--danger)', info: 'var(--accent)' };
+  t.innerHTML = '<i class="fas ' + (iconMap[type] || iconMap.info) + '" style="color:' + (colorMap[type] || colorMap.info) + ';font-size:1.15rem;flex-shrink:0"></i><span>' + msg + '</span>';
+  document.getElementById('toastContainer').appendChild(t);
+  setTimeout(function() { if (t.parentNode) t.remove(); }, 4500);
+}
+
+/* Notifikasi ke user tertentu (jika sedang login) */
+function notifyUser(userId, message) {
+  if (currentUser && currentUser.email === userId) {
+    toast(message, 'info');
+  }
+}
+
+
+/* ============================================================
+   AUTHENTIKASI
+   ============================================================ */
+function login(email, password) {
+  var user = users.find(function(u) { return u.email === email && u.password === password; });
+  if (!user) {
+    toast('Email atau password salah', 'error');
+    return false;
+  }
+  currentUser = { id: user.id, name: user.name, email: user.email, isAdmin: user.isAdmin };
+  saveAll();
+  updateNavbarUI();
+  toast('Selamat datang, ' + user.name + '!', 'success');
+  navigate('home');
+  return true;
+}
+
+function register(name, email, password) {
+  if (users.find(function(u) { return u.email === email; })) {
+    toast('Email sudah terdaftar', 'error');
+    return false;
+  }
+  if (password.length < 6) {
+    toast('Password minimal 6 karakter', 'error');
+    return false;
+  }
+  if (!name.trim()) {
+    toast('Nama tidak boleh kosong', 'error');
+    return false;
+  }
+  var newId = users.length > 0 ? Math.max.apply(null, users.map(function(u) { return u.id; })) + 1 : 1;
+  users.push({ id: newId, name: name.trim(), email: email, password: password, isAdmin: false });
+  saveAll();
+  toast('Akun berhasil dibuat! Silakan login.', 'success');
+  navigate('login');
+  return true;
+}
+
+function logout() {
+  currentUser = null;
+  saveAll();
+  updateNavbarUI();
+  toast('Anda telah keluar', 'info');
+  navigate('home');
+}
+
+function adminDemoLogin() {
+  login('admin@demo.com', 'admin123');
+}
+
+
+/* ============================================================
+   PEMINJAMAN BUKU
+   ============================================================ */
+
+/* User mengajukan pinjam */
+function requestBorrow(bookId) {
+  if (!currentUser) {
+    toast('Silakan login terlebih dahulu', 'error');
+    navigate('login');
+    return;
+  }
+  var book = books.find(function(b) { return b.id === bookId; });
+  if (!book) { toast('Buku tidak ditemukan', 'error'); return; }
+  if (book.status !== 'Tersedia') { toast('Buku sedang tidak tersedia', 'error'); return; }
+
+  /* Cek apakah user sudah punya permohonan/peminjaman aktif untuk buku ini */
+  var existing = borrows.find(function(b) {
+    return b.bookId === bookId && b.userId === currentUser.email && (b.status === 'pending' || b.status === 'approved');
+  });
+  if (existing) { toast('Anda sudah mengajukan atau meminjam buku ini', 'error'); return; }
+
+  book.status = 'Diproses';
+  borrows.push({
+    id: Date.now(),
+    bookId: bookId,
+    userId: currentUser.email,
+    userName: currentUser.name,
+    borrowDate: new Date().toISOString(),
+    dueDate: null,
+    returnDate: null,
+    status: 'pending',
+    fine: 0,
+    fineCalculated: false
+  });
+  saveAll();
+  toast('Permohonan pinjam "' + book.title + '" telah dikirim ke admin', 'success');
+  refreshAllViews();
+}
+
+/* Admin menyetujui peminjaman */
+function approveBorrow(borrowId, dueDate) {
+  if (!dueDate) { toast('Pilih tanggal jatuh tempo terlebih dahulu', 'error'); return; }
+  var borrow = borrows.find(function(b) { return b.id === borrowId; });
+  if (!borrow) return;
+
+  borrow.status = 'approved';
+  borrow.dueDate = dueDate;
+  var book = books.find(function(b) { return b.id === borrow.bookId; });
+  if (book) book.status = 'Dipinjam';
+  saveAll();
+
+  notifyUser(borrow.userId, 'Peminjaman "' + (book ? book.title : '') + '" disetujui. Jatuh tempo: ' + new Date(dueDate).toLocaleDateString('id-ID'));
+  toast('Peminjaman disetujui', 'success');
+  refreshAllViews();
+}
+
+/* Admin menolak peminjaman */
+function rejectBorrow(borrowId) {
+  var borrow = borrows.find(function(b) { return b.id === borrowId; });
+  if (!borrow) return;
+
+  borrow.status = 'rejected';
+  var book = books.find(function(b) { return b.id === borrow.bookId; });
+  if (book && book.status === 'Diproses') book.status = 'Tersedia';
+  saveAll();
+
+  notifyUser(borrow.userId, 'Peminjaman "' + (book ? book.title : '') + '" ditolak oleh admin.');
+  toast('Peminjaman ditolak', 'info');
+  refreshAllViews();
+}
+
+/* Admin mengkonfirmasi pengembalian buku */
+function returnBookManually(borrowId) {
+  var borrow = borrows.find(function(b) { return b.id === borrowId; });
+  if (!borrow || borrow.status !== 'approved') return;
+
+  borrow.returnDate = new Date().toISOString();
+  borrow.status = 'returned';
+  borrow.fine = calcFine(borrow.dueDate, borrow.returnDate);
+  borrow.fineCalculated = true;
+
+  var book = books.find(function(b) { return b.id === borrow.bookId; });
+  if (book) book.status = 'Tersedia';
+  saveAll();
+
+  var fineMsg = borrow.fine > 0 ? ' Denda: Rp ' + borrow.fine.toLocaleString('id-ID') : '';
+  notifyUser(borrow.userId, 'Buku "' + (book ? book.title : '') + '" telah dikembalikan.' + fineMsg);
+  toast('Pengembalian buku berhasil dikonfirmasi', 'success');
+  refreshAllViews();
+
+  /* Jika admin sedang melihat riwayat user yang sama, refresh juga */
+  if (currentUser && currentUser.email === borrow.userId) renderHistory();
+}
+
+
+/* ============================================================
+   REVIEW & RATING
+   ============================================================ */
+
+/* Hitung rata-rata rating buku */
+function getAvgRating(bookId) {
+  var bookReviews = reviews.filter(function(r) { return r.bookId === bookId; });
+  if (bookReviews.length === 0) return 0;
+  var sum = bookReviews.reduce(function(acc, r) { return acc + r.rating; }, 0);
+  return sum / bookReviews.length;
+}
+
+/* Render bintang rating HTML */
+function renderStars(rating) {
+  var full = Math.floor(rating);
+  var half = (rating % 1) >= 0.25 ? 1 : 0;
+  var html = '';
+  for (var i = 0; i < full; i++) html += '<i class="fas fa-star"></i>';
+  if (half) html += '<i class="fas fa-star-half-alt"></i>';
+  for (var j = full + half; j < 5; j++) html += '<i class="far fa-star"></i>';
+  return html;
+}
+
+/* User menambah/mengubah review — rating langsung update di kartu */
+function addReview(bookId, rating, comment) {
+  if (!currentUser) {
+    toast('Silakan login untuk memberi review', 'error');
+    return;
+  }
+  rating = parseInt(rating);
+  if (isNaN(rating) || rating < 1 || rating > 5) return;
+
+  var existing = reviews.find(function(r) { return r.bookId === bookId && r.userId === currentUser.email; });
+  if (existing) {
+    existing.rating = rating;
+    existing.comment = comment;
+    existing.date = new Date().toISOString();
+  } else {
+    reviews.push({
+      bookId: bookId,
+      userId: currentUser.email,
+      userName: currentUser.name,
+      rating: rating,
+      comment: comment,
+      date: new Date().toISOString()
+    });
+  }
+  saveAll();
+  toast('Review terkirim, terima kasih!', 'success');
+
+  /* Refresh SEMUA tampilan agar rating bintang langsung update di kartu buku */
+  refreshAllViews();
+
+  /* Buka ulang modal detail agar review list terupdate */
+  showBookDetail(bookId);
+}
+
+
+/* ============================================================
+   BOOKMARK / FAVORIT
+   ============================================================ */
+function toggleBookmark(bookId) {
+  var idx = bookmarks.indexOf(bookId);
+  if (idx === -1) {
+    bookmarks.push(bookId);
+    toast('Ditambahkan ke favorit', 'success');
+  } else {
+    bookmarks.splice(idx, 1);
+    toast('Dihapus dari favorit', 'info');
+  }
+  saveAll();
+  refreshAllViews();
+}
+
+function showBookmarks() {
+  var favBooks = books.filter(function(b) { return bookmarks.indexOf(b.id) !== -1; });
+  if (favBooks.length === 0) {
+    toast('Belum ada buku favorit', 'info');
+    return;
+  }
+  var html = '<h3 style="font-size:1.4rem;font-weight:800;margin-bottom:24px"><i class="fas fa-heart" style="color:#EC4899"></i> Buku Favorit Saya</h3>';
+  html += favBooks.map(function(b) {
+    return '<div style="display:flex;gap:16px;align-items:center;padding:16px;border:1px solid var(--border);border-radius:16px;margin-bottom:12px;cursor:pointer;transition:var(--transition)" onclick="closeModal();showBookDetail(' + b.id + ')" onmouseover="this.style.borderColor=\'rgba(99,102,241,0.3)\';this.style.boxShadow=\'0 4px 15px rgba(0,0,0,0.05)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.boxShadow=\'none\'">' +
+      '<img src="' + b.cover + '" style="width:55px;height:72px;object-fit:cover;border-radius:12px;flex-shrink:0">' +
+      '<div style="flex:1;min-width:0"><strong style="font-size:1rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + b.title + '</strong>' +
+      '<span style="color:var(--text-light);font-size:0.85rem">' + b.author + '</span></div>' +
+      '<i class="fas fa-chevron-right" style="color:var(--text-light);opacity:0.4"></i></div>';
+  }).join('');
+  html += '<div style="margin-top:24px;text-align:right"><button class="btn btn-outline" onclick="closeModal()">Tutup</button></div>';
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+
+/* ============================================================
+   RENDER FUNCTIONS
+   ============================================================ */
+
+/* Refresh semua view yang relevan */
+function refreshAllViews() {
+  renderHome();
+  renderCatalog();
+  if (currentUser) renderHistory();
+  if (currentUser && currentUser.isAdmin) renderAdminPanel();
+}
+
+/* Render satu kartu buku */
+function bookCard(book) {
+  var isBM = bookmarks.indexOf(book.id) !== -1;
+  var avg = getAvgRating(book.id);
+  var cnt = reviews.filter(function(r) { return r.bookId === book.id; }).length;
+  var statusCls = book.status === 'Tersedia' ? 'status-tersedia' : book.status === 'Dipinjam' ? 'status-dipinjam' : 'status-diproses';
+
+  var ratingHtml = '';
+  if (avg > 0) {
+    ratingHtml = '<div class="cover-rating"><i class="fas fa-star"></i> ' + avg.toFixed(1) + ' <span style="opacity:0.7">(' + cnt + ')</span></div>';
+  }
+
+  return '<div class="book-card" onclick="showBookDetail(' + book.id + ')">' +
+    '<div class="book-cover" style="background-image:url(\'' + book.cover + '\')">' +
+      '<span class="cover-badge">' + book.category + '</span>' +
+      '<div class="cover-heart ' + (isBM ? 'active' : '') + '" onclick="event.stopPropagation();toggleBookmark(' + book.id + ')">' +
+        '<i class="fas fa-heart" style="color:' + (isBM ? '#EC4899' : '#94A3B8') + '"></i>' +
+      '</div>' +
+      ratingHtml +
+    '</div>' +
+    '<div class="book-info">' +
+      '<div class="book-title">' + book.title + '</div>' +
+      '<div class="book-author">' + book.author + (book.year > 0 ? ' &middot; ' + book.year : '') + '</div>' +
+      '<div class="book-bottom">' +
+        '<span class="status-badge ' + statusCls + '">' + book.status + '</span>' +
+        '<button class="btn btn-outline btn-sm" onclick="event.stopPropagation();requestBorrow(' + book.id + ')" style="font-size:0.78rem;padding:6px 14px"><i class="fas fa-hand-holding"></i> Pinjam</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+/* Render halaman beranda */
+function renderHome() {
+  var popular = books.slice(0, 8);
+  document.getElementById('popularBooks').innerHTML = popular.map(bookCard).join('');
+  document.getElementById('statTotalBuku').textContent = books.length;
+  document.getElementById('statTersedia').textContent = books.filter(function(b) { return b.status === 'Tersedia'; }).length;
+  document.getElementById('statAnggota').textContent = users.length;
+}
+
+/* Render halaman katalog */
+function renderCatalog() {
+  var searchVal = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase();
+  var filtered = books.filter(function(b) {
+    return b.title.toLowerCase().indexOf(searchVal) !== -1 ||
+           b.author.toLowerCase().indexOf(searchVal) !== -1 ||
+           b.category.toLowerCase().indexOf(searchVal) !== -1;
+  });
+
+  var countEl = document.getElementById('catalogCount');
+  if (countEl) countEl.textContent = 'Menampilkan ' + filtered.length + ' dari ' + books.length + ' buku';
+
+  var grid = document.getElementById('catalogGrid');
+  if (filtered.length > 0) {
+    grid.innerHTML = filtered.map(bookCard).join('');
+  } else {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-search"></i><p>Tidak ada buku ditemukan untuk pencarian tersebut</p></div>';
+  }
+}
+
+/* Render halaman riwayat peminjaman */
+function renderHistory() {
+  if (!currentUser) return;
+  var myBorrows = borrows.filter(function(b) { return b.userId === currentUser.email; })
+    .sort(function(a, b) { return new Date(b.borrowDate) - new Date(a.borrowDate); });
+
+  var statusHtmlMap = {
+    pending: '<span style="color:var(--info);font-weight:600"><i class="fas fa-hourglass-half"></i> Menunggu Persetujuan</span>',
+    approved: '<span style="color:var(--warning);font-weight:600"><i class="fas fa-book-open-reader"></i> Sedang Dipinjam</span>',
+    rejected: '<span style="color:var(--danger);font-weight:600"><i class="fas fa-circle-xmark"></i> Ditolak Admin</span>',
+    returned: '<span style="color:var(--success);font-weight:600"><i class="fas fa-circle-check"></i> Dikembalikan</span>'
+  };
+
+  var el = document.getElementById('historyList');
+  if (myBorrows.length === 0) {
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Belum ada riwayat peminjaman.<br>Mulai dengan meminjam buku dari katalog!</p></div>';
+    return;
+  }
+
+  el.innerHTML = myBorrows.map(function(b) {
+    var book = books.find(function(x) { return x.id === b.bookId; });
+    var statusHtml = statusHtmlMap[b.status] || b.status;
+    var detailHtml = '<span style="font-size:0.82rem;color:var(--text-light)">Diajukan: ' + new Date(b.borrowDate).toLocaleDateString('id-ID');
+    if (b.dueDate) detailHtml += ' &middot; Jatuh tempo: ' + new Date(b.dueDate).toLocaleDateString('id-ID');
+    if (b.returnDate) detailHtml += ' &middot; Dikembalikan: ' + new Date(b.returnDate).toLocaleDateString('id-ID');
+    detailHtml += '</span>';
+    var fineHtml = b.fine > 0 ? '<br><span style="color:var(--danger);font-weight:700;font-size:0.9rem"><i class="fas fa-triangle-exclamation"></i> Denda: Rp ' + b.fine.toLocaleString('id-ID') + '</span>' : '';
+
+    return '<div style="display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--border);flex-wrap:wrap">' +
+      '<img src="' + (book ? book.cover : '') + '" style="width:52px;height:68px;object-fit:cover;border-radius:10px;flex-shrink:0;cursor:pointer" onclick="showBookDetail(' + b.bookId + ')">' +
+      '<div style="flex:1;min-width:200px">' +
+        '<strong style="font-size:1rem;cursor:pointer" onclick="showBookDetail(' + b.bookId + ')">' + (book ? book.title : 'Buku telah dihapus') + '</strong><br>' +
+        statusHtml + '<br>' + detailHtml + fineHtml +
+      '</div></div>';
+  }).join('');
+}
+
+/* Render panel admin */
+function renderAdminPanel() {
+  if (!currentUser || !currentUser.isAdmin) return;
+
+  /* Statistik */
+  var statBorrowed = books.filter(function(b) { return b.status === 'Dipinjam'; }).length;
+  var statPending = borrows.filter(function(b) { return b.status === 'pending'; }).length;
+  var statReturned = borrows.filter(function(b) { return b.status === 'returned'; }).length;
+  var statFine = borrows.filter(function(b) { return b.fine > 0; }).reduce(function(sum, b) { return sum + b.fine; }, 0);
+
+  document.getElementById('adminStats').innerHTML =
+    '<div class="admin-stat"><div class="stat-icon" style="background:var(--accent-light);color:var(--accent)"><i class="fas fa-book"></i></div><div class="stat-num">' + books.length + '</div><div class="stat-label">Total Buku</div></div>' +
+    '<div class="admin-stat"><div class="stat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning)"><i class="fas fa-book-open"></i></div><div class="stat-num">' + statBorrowed + '</div><div class="stat-label">Sedang Dipinjam</div></div>' +
+    '<div class="admin-stat"><div class="stat-icon" style="background:rgba(59,130,246,0.1);color:var(--info)"><i class="fas fa-hourglass-half"></i></div><div class="stat-num">' + statPending + '</div><div class="stat-label">Menunggu Persetujuan</div></div>' +
+    '<div class="admin-stat"><div class="stat-icon" style="background:rgba(239,68,68,0.1);color:var(--danger)"><i class="fas fa-coins"></i></div><div class="stat-num">Rp ' + (statFine >= 1000000 ? (statFine / 1000000).toFixed(1) + 'jt' : statFine >= 1000 ? (statFine / 1000).toFixed(0) + 'rb' : '0') + '</div><div class="stat-label">Total Denda</div></div>';
+
+  /* Daftar peminjaman aktif */
+  var allBorrows = borrows.slice().sort(function(a, b) { return new Date(b.borrowDate) - new Date(a.borrowDate); });
+  var activeBorrows = allBorrows.filter(function(b) { return b.status === 'pending' || b.status === 'approved'; });
+
+  var borrowHtml = '';
+  if (activeBorrows.length === 0) {
+    borrowHtml = '<div class="card"><div class="empty-state" style="padding:40px"><i class="fas fa-check-double"></i><p>Tidak ada peminjaman yang perlu diproses</p></div></div>';
+  } else {
+    activeBorrows.forEach(function(b) {
+      var book = books.find(function(x) { return x.id === b.bookId; });
+      if (!book) return;
+
+      if (b.status === 'pending') {
+        borrowHtml += '<div class="borrow-row">' +
+          '<div class="borrow-info"><strong>' + book.title + '</strong><span><i class="fas fa-user" style="margin-right:4px"></i> ' + b.userName + ' &middot; ' + new Date(b.borrowDate).toLocaleDateString('id-ID') + '</span></div>' +
+          '<div class="borrow-actions">' +
+            '<input type="date" id="due_' + b.id + '" style="padding:8px 12px;border-radius:12px;width:auto;font-size:0.82rem;border:1.5px solid var(--border);background:var(--bg);color:var(--text)">' +
+            '<button class="btn btn-primary btn-sm" onclick="approveBorrow(' + b.id + ',document.getElementById(\'due_' + b.id + '\').value)"><i class="fas fa-check"></i> Setujui</button>' +
+            '<button class="btn btn-danger btn-sm" onclick="rejectBorrow(' + b.id + ')"><i class="fas fa-xmark"></i> Tolak</button>' +
+          '</div></div>';
+      } else {
+        borrowHtml += '<div class="borrow-row">' +
+          '<div class="borrow-info"><strong>' + book.title + '</strong><span><i class="fas fa-user" style="margin-right:4px"></i> ' + b.userName + ' &middot; Jatuh tempo: ' + new Date(b.dueDate).toLocaleDateString('id-ID') + '</span></div>' +
+          '<div class="borrow-actions">' +
+            '<button class="btn btn-primary btn-sm" onclick="returnBookManually(' + b.id + ')"><i class="fas fa-rotate-left"></i> Konfirmasi Kembali</button>' +
+          '</div></div>';
+      }
+    });
+  }
+  document.getElementById('borrowRequests').innerHTML = borrowHtml;
+
+  /* Tabel manajemen buku */
+  var searchVal = (document.getElementById('adminSearch') ? document.getElementById('adminSearch').value : '').toLowerCase();
+  var filteredBooks = books.filter(function(b) { return b.title.toLowerCase().indexOf(searchVal) !== -1; });
+
+  var tableHtml = '<table><thead><tr><th>Cover</th><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Rating</th><th>Status</th><th>Aksi</th></tr></thead><tbody>';
+  filteredBooks.forEach(function(b) {
+    var avg = getAvgRating(b.id);
+    var cnt = reviews.filter(function(r) { return r.bookId === b.id; }).length;
+    var statusCls = b.status === 'Tersedia' ? 'status-tersedia' : 'status-dipinjam';
+    tableHtml += '<tr>' +
+      '<td><div style="width:45px;height:60px;background:url(\'' + b.cover + '\');background-size:cover;background-position:center;border-radius:10px"></div></td>' +
+      '<td><strong style="font-size:0.92rem">' + b.title + '</strong></td>' +
+      '<td style="color:var(--text-light);font-size:0.88rem">' + b.author + '</td>' +
+      '<td><span style="font-size:0.82rem;font-weight:600">' + b.category + '</span></td>' +
+      '<td><span style="color:#FBBF24;font-size:0.85rem">' + (avg > 0 ? avg.toFixed(1) + ' <small style="color:var(--text-light)">(' + cnt + ')</small>' : '-') + '</span></td>' +
+      '<td><span class="status-badge ' + statusCls + '">' + b.status + '</span></td>' +
+      '<td><div style="display:flex;gap:6px"><button class="btn btn-outline btn-sm" onclick="editBook(' + b.id + ')"><i class="fas fa-pen"></i></button><button class="btn btn-danger btn-sm" onclick="deleteBook(' + b.id + ')"><i class="fas fa-trash"></i></button></div></td>' +
+      '</tr>';
+  });
+  tableHtml += '</tbody></table>';
+  document.getElementById('adminBooksTable').innerHTML = tableHtml;
+}
+
+
+/* ============================================================
+   MODAL DETAIL BUKU
+   ============================================================ */
+function showBookDetail(bookId) {
+  var book = books.find(function(b) { return b.id === bookId; });
+  if (!book) return;
+
+  var bookReviews = reviews.filter(function(r) { return r.bookId === bookId; });
+  var avg = getAvgRating(bookId);
+  var statusCls = book.status === 'Tersedia' ? 'status-tersedia' : book.status === 'Dipinjam' ? 'status-dipinjam' : 'status-diproses';
+
+  var html = '<div style="display:flex;gap:28px;flex-wrap:wrap">' +
+    '<div class="detail-cover" style="background-image:url(\'' + book.cover + '\')"></div>' +
+    '<div style="flex:1;min-width:240px">' +
+      '<span class="status-badge ' + statusCls + '" style="margin-bottom:14px;display:inline-block">' + book.status + '</span>' +
+      '<h2 style="font-size:1.7rem;font-weight:800;margin-bottom:8px;line-height:1.2;letter-spacing:-0.5px">' + book.title + '</h2>' +
+      '<p style="font-size:1rem;color:var(--text-light);margin-bottom:14px"><strong style="color:var(--text)">' + book.author + '</strong>' +
+      (book.year > 0 ? ' &middot; ' + book.year : '') +
+      ' &middot; <span style="color:var(--accent);font-weight:600">' + book.category + '</span></p>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">' +
+        '<span style="color:#FBBF24;font-size:1.05rem">' + renderStars(avg) + '</span>' +
+        '<span style="font-weight:800;font-size:1.15rem">' + (avg > 0 ? avg.toFixed(1) : '-') + '</span>' +
+        '<span style="color:var(--text-light);font-size:0.85rem">(' + bookReviews.length + ' ulasan)</span>' +
+      '</div>' +
+      '<p style="line-height:1.75;color:var(--text-light);font-size:0.95rem">' + book.sinopsis + '</p>';
+
+  if (book.status === 'Tersedia') {
+    html += '<button class="btn btn-primary" style="margin-top:20px" onclick="requestBorrow(' + book.id + ');closeModal()"><i class="fas fa-hand-holding"></i> Ajukan Peminjaman</button>';
+  } else if (book.status === 'Diproses') {
+    html += '<div style="margin-top:20px;padding:12px 18px;border-radius:14px;background:rgba(59,130,246,0.08);color:var(--info);font-weight:600;font-size:0.9rem"><i class="fas fa-hourglass-half"></i> Menunggu persetujuan admin</div>';
+  } else {
+    html += '<div style="margin-top:20px;padding:12px 18px;border-radius:14px;background:rgba(245,158,11,0.08);color:var(--warning);font-weight:600;font-size:0.9rem"><i class="fas fa-book-open"></i> Sedang dipinjam oleh anggota lain</div>';
+  }
+  html += '</div></div>';
+
+  /* Seksi review */
+  html += '<div class="review-divider">' +
+    '<h4 style="font-size:1.2rem;font-weight:700;margin-bottom:18px"><i class="fas fa-pen-to-square" style="color:var(--accent);margin-right:8px"></i>Beri Rating & Review</h4>' +
+    '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px">' +
+      '<select id="ratingSelect" style="width:auto;padding:10px 16px;border-radius:14px;font-weight:600">' +
+        '<option value="5">★★★★★ 5 - Sangat Bagus</option>' +
+        '<option value="4">★★★★☆ 4 - Bagus</option>' +
+        '<option value="3">★★★☆☆ 3 - Cukup</option>' +
+        '<option value="2">★★☆☆☆ 2 - Kurang</option>' +
+        '<option value="1">★☆☆☆☆ 1 - Buruk</option>' +
+      '</select>' +
+    '</div>' +
+    '<textarea id="reviewComment" placeholder="Tulis pendapat Anda tentang buku ini..." rows="3" style="margin-bottom:14px"></textarea>' +
+    '<button class="btn btn-primary btn-sm" onclick="addReview(' + book.id + ',document.getElementById(\'ratingSelect\').value,document.getElementById(\'reviewComment\').value)"><i class="fas fa-paper-plane"></i> Kirim Review</button>';
+
+  /* Daftar ulasan */
+  html += '<h4 style="margin:28px 0 16px;font-size:1.1rem;font-weight:700"><i class="fas fa-comments" style="color:var(--accent);margin-right:8px"></i>Ulasan Pengguna</h4>';
+  if (bookReviews.length > 0) {
+    html += bookReviews.map(function(r) {
+      return '<div style="padding:16px;border:1px solid var(--border);border-radius:16px;margin-bottom:12px;transition:var(--transition)" onmouseover="this.style.borderColor=\'rgba(99,102,241,0.2)\'" onmouseout="this.style.borderColor=\'var(--border)\'">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
+          '<strong style="font-size:0.95rem">' + r.userName + '</strong>' +
+          '<div style="display:flex;align-items:center;gap:8px"><span style="color:#FBBF24;font-size:0.85rem">' + renderStars(r.rating) + '</span></div>' +
+        '</div>' +
+        '<p style="color:var(--text-light);font-size:0.9rem;line-height:1.6">' + (r.comment || '<em>Tidak memberi komentar</em>') + '</p>' +
+        '<small style="color:var(--text-light);opacity:0.6;font-size:0.78rem">' + new Date(r.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '</small>' +
+      '</div>';
+    }).join('');
+  } else {
+    html += '<p style="color:var(--text-light);padding:24px 0;text-align:center">Belum ada ulasan untuk buku ini.<br>Jadilah yang pertama memberikan review!</p>';
+  }
+  html += '</div>';
+
+  html += '<div style="margin-top:28px;text-align:right"><button class="btn btn-outline" onclick="closeModal()"><i class="fas fa-xmark"></i> Tutup</button></div>';
+
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+
+/* ============================================================
+   ADMIN CRUD BUKU
+   ============================================================ */
+function openAddBookModal() {
+  var html = '<h2 style="font-size:1.5rem;font-weight:800;margin-bottom:28px"><i class="fas fa-plus-circle" style="color:var(--accent);margin-right:8px"></i>Tambah Buku Baru</h2>' +
+    '<div class="form-group"><label>Judul Buku</label><input id="addTitle" placeholder="Masukkan judul buku"></div>' +
+    '<div class="form-group"><label>Penulis</label><input id="addAuthor" placeholder="Nama penulis"></div>' +
+    '<div class="form-group"><label>Tahun Terbit</label><input type="number" id="addYear" placeholder="Contoh: 2024"></div>' +
+    '<div class="form-group"><label>Kategori</label><select id="addCategory"><option>Fiksi</option><option>Teknologi</option><option>Sejarah</option><option>Bisnis</option><option>Sains</option><option>Pengembangan Diri</option><option>Biografi</option></select></div>' +
+    '<div class="form-group"><label>URL Cover Gambar</label><input id="addCover" placeholder="https://contoh.com/gambar.jpg"></div>' +
+    '<div class="form-group"><label>Sinopsis</label><textarea id="addSinopsis" rows="4" placeholder="Tulis sinopsis atau deskripsi buku..."></textarea></div>' +
+    '<div style="display:flex;gap:12px;justify-content:flex-end;margin-top:28px">' +
+      '<button class="btn btn-outline" onclick="closeModal()">Batal</button>' +
+      '<button class="btn btn-primary" onclick="addBook()"><i class="fas fa-save"></i> Simpan Buku</button>' +
+    '</div>';
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function addBook() {
+  var title = document.getElementById('addTitle').value.trim();
+  if (!title) { toast('Judul buku wajib diisi', 'error'); return; }
+
+  var newId = books.length > 0 ? Math.max.apply(null, books.map(function(b) { return b.id; })) + 1 : 1;
+  books.push({
+    id: newId,
+    title: title,
+    author: document.getElementById('addAuthor').value.trim() || 'Anonim',
+    year: parseInt(document.getElementById('addYear').value) || 2024,
+    category: document.getElementById('addCategory').value,
+    status: 'Tersedia',
+    cover: document.getElementById('addCover').value.trim() || 'https://picsum.photos/seed/new' + newId + '/300/400',
+    sinopsis: document.getElementById('addSinopsis').value.trim() || 'Sinopsis belum tersedia.'
+  });
+  saveAll();
+  toast('Buku "' + title + '" berhasil ditambahkan!', 'success');
+  closeModal();
+  refreshAllViews();
+}
+
+function editBook(id) {
+  var book = books.find(function(b) { return b.id === id; });
+  if (!book) return;
+
+  var categoryOptions = ['Fiksi','Teknologi','Sejarah','Bisnis','Sains','Pengembangan Diri','Biografi'].map(function(c) {
+    return '<option' + (c === book.category ? ' selected' : '') + '>' + c + '</option>';
+  }).join('');
+
+  var html = '<h2 style="font-size:1.5rem;font-weight:800;margin-bottom:28px"><i class="fas fa-pen" style="color:var(--accent);margin-right:8px"></i>Edit Buku</h2>' +
+    '<div class="form-group"><label>Judul Buku</label><input id="editTitle" value="' + book.title.replace(/"/g, '&quot;') + '"></div>' +
+    '<div class="form-group"><label>Penulis</label><input id="editAuthor" value="' + book.author + '"></div>' +
+    '<div class="form-group"><label>Tahun Terbit</label><input type="number" id="editYear" value="' + book.year + '"></div>' +
+    '<div class="form-group"><label>Kategori</label><select id="editCategory">' + categoryOptions + '</select></div>' +
+    '<div class="form-group"><label>URL Cover</label><input id="editCover" value="' + book.cover + '"></div>' +
+    '<div class="form-group"><label>Sinopsis</label><textarea id="editSinopsis" rows="4">' + (book.sinopsis || '').replace(/</g, '&lt;') + '</textarea></div>' +
+    '<div class="form-group"><label>Status</label><select id="editStatus"><option' + (book.status === 'Tersedia' ? ' selected' : '') + '>Tersedia</option><option' + (book.status === 'Dipinjam' ? ' selected' : '') + '>Dipinjam</option></select></div>' +
+    '<div style="display:flex;gap:12px;justify-content:flex-end;margin-top:28px">' +
+      '<button class="btn btn-outline" onclick="closeModal()">Batal</button>' +
+      '<button class="btn btn-primary" onclick="saveEditBook(' + id + ')"><i class="fas fa-save"></i> Simpan Perubahan</button>' +
+    '</div>';
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function saveEditBook(id) {
+  var book = books.find(function(b) { return b.id === id; });
+  if (!book) return;
+
+  var newTitle = document.getElementById('editTitle').value.trim();
+  if (!newTitle) { toast('Judul tidak boleh kosong', 'error'); return; }
+
+  book.title = newTitle;
+  book.author = document.getElementById('editAuthor').value.trim() || 'Anonim';
+  book.year = parseInt(document.getElementById('editYear').value) || 2024;
+  book.category = document.getElementById('editCategory').value;
+  book.cover = document.getElementById('editCover').value.trim() || book.cover;
+  book.sinopsis = document.getElementById('editSinopsis').value.trim();
+  book.status = document.getElementById('editStatus').value;
+
+  saveAll();
+  toast('Buku "' + book.title + '" berhasil diperbarui', 'success');
+  closeModal();
+  refreshAllViews();
+}
+
+function deleteBook(id) {
+  var book = books.find(function(b) { return b.id === id; });
+  if (!book) return;
+  if (!confirm('Hapus buku "' + book.title + '" secara permanen?\n\nSemua peminjaman, review, dan favorit terkait juga akan dihapus.')) return;
+
+  books = books.filter(function(b) { return b.id !== id; });
+  borrows = borrows.filter(function(b) { return b.bookId !== id; });
+  bookmarks = bookmarks.filter(function(b) { return b !== id; });
+  reviews = reviews.filter(function(r) { return r.bookId !== id; });
+
+  saveAll();
+  toast('Buku "' + book.title + '" telah dihapus', 'info');
+  refreshAllViews();
+}
+
+
+/* ============================================================
+   NAVIGASI
+   ============================================================ */
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(page + 'Page').classList.add('active');
+
+  /* Update active link di navbar */
+  document.querySelectorAll('.nav-links a').forEach(function(a) {
+    a.classList.toggle('active', a.getAttribute('data-page') === page);
+  });
+
+  /* Render konten sesuai halaman */
+  if (page === 'catalog') renderCatalog();
+  if (page === 'history' && currentUser) renderHistory();
+  if (page === 'admin' && currentUser && currentUser.isAdmin) renderAdminPanel();
+  if (page === 'home') renderHome();
+
+  updateNavbarUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeUserMenu();
+}
+
+/* Update tampilan navbar sesuai status login */
+function updateNavbarUI() {
+  var logged = !!currentUser;
+  var isAdmin = currentUser && currentUser.isAdmin;
+
+  document.getElementById('navLogin').style.display = logged ? 'none' : '';
+  document.getElementById('navRegister').style.display = logged ? 'none' : '';
+  document.getElementById('navHistory').style.display = logged ? '' : 'none';
+  document.getElementById('navAdmin').style.display = isAdmin ? '' : 'none';
+  document.getElementById('userAvatar').style.display = logged ? 'flex' : 'none';
+
+  if (logged) {
+    document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+    document.getElementById('userName').textContent = currentUser.name;
+    document.getElementById('userEmail').textContent = currentUser.email;
+  }
+  document.getElementById('adminMenuItem').style.display = isAdmin ? 'flex' : 'none';
+}
+
+function toggleUserMenu() {
+  document.getElementById('userMenu').classList.toggle('active');
+}
+function closeUserMenu() {
+  document.getElementById('userMenu').classList.remove('active');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+
+/* ============================================================
+   THEME TOGGLE
+   ============================================================ */
+function initTheme() {
+  var dark = localStorage.getItem('theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  updateThemeIcon(dark);
+
+  document.getElementById('themeToggle').onclick = function() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var newDark = !isDark;
+    document.documentElement.setAttribute('data-theme', newDark ? 'dark' : 'light');
+    localStorage.setItem('theme', newDark ? 'dark' : 'light');
+    updateThemeIcon(newDark);
+  };
+}
+
+function updateThemeIcon(dark) {
+  document.getElementById('themeToggle').innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+}
+
+
+/* ============================================================
+   PARTIKEL CANVAS (Hero)
+   ============================================================ */
+function initParticles() {
+  var canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var mouse = { x: null, y: null };
+  var animId;
+
+  function resize() {
+    var hero = canvas.parentElement;
+    canvas.width = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* Track mouse di area hero */
+  canvas.parentElement.addEventListener('mousemove', function(e) {
+    var rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  canvas.parentElement.addEventListener('mouseleave', function() {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  /* Class Partikel */
+  function Particle() {
+    this.reset();
+  }
+  Particle.prototype.reset = function() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2.5 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.opacity = Math.random() * 0.5 + 0.1;
+  };
+  Particle.prototype.update = function() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    /* Tolak dari kursor */
+    if (mouse.x !== null && mouse.y !== null) {
+      var dx = mouse.x - this.x;
+      var dy = mouse.y - this.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 130) {
+        this.x -= dx * 0.015;
+        this.y -= dy * 0.015;
+      }
+    }
+
+    /* Wrap around */
+    if (this.x < -10) this.x = canvas.width + 10;
+    if (this.x > canvas.width + 10) this.x = -10;
+    if (this.y < -10) this.y = canvas.height + 10;
+    if (this.y > canvas.height + 10) this.y = -10;
+  };
+  Particle.prototype.draw = function() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, Math.max(0.1, this.size), 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(99,102,241,' + this.opacity + ')';
+    ctx.fill();
+  };
+
+  /* Buat partikel */
+  var count = Math.min(70, Math.floor((canvas.width * canvas.height) / 15000));
+  for (var i = 0; i < count; i++) {
+    particles.push(new Particle());
+  }
+
+  /* Gambar garis penghubung antar partikel */
+  function connectParticles() {
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i + 1; j < particles.length; j++) {
+        var dx = particles[i].x - particles[j].x;
+        var dy = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          var alpha = 0.06 * (1 - dist / 150);
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(99,102,241,' + alpha + ')';
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  /* Loop animasi */
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+    }
+    connectParticles();
+    animId = requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+
+/* ============================================================
+   NAVBAR SCROLL EFFECT
+   ============================================================ */
+function initScrollEffect() {
+  var navbar = document.getElementById('navbar');
+  var lastScroll = 0;
+
+  window.addEventListener('scroll', function() {
+    var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+    if (currentScroll > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    lastScroll = currentScroll;
+  }, { passive: true });
+}
+
+
+/* ============================================================
+   EVENT LISTENERS
+   ============================================================ */
+
+/* Form login */
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var email = document.getElementById('loginEmail').value.trim();
+  var password = document.getElementById('loginPassword').value;
+  if (!email || !password) { toast('Isi email dan password', 'error'); return; }
+  login(email, password);
+});
+
+/* Form register */
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var name = document.getElementById('regName').value;
+  var email = document.getElementById('regEmail').value.trim();
+  var password = document.getElementById('regPassword').value;
+  if (!name || !email || !password) { toast('Semua field wajib diisi', 'error'); return; }
+  register(name, email, password);
+});
+
+/* Search input di katalog */
+document.getElementById('searchInput').addEventListener('input', renderCatalog);
+
+/* Search input di admin */
+document.getElementById('adminSearch').addEventListener('input', renderAdminPanel);
+
+/* Tutup user menu saat klik di luar */
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.user-area')) {
+    closeUserMenu();
+  }
+});
+
+/* Tutup modal dengan Escape */
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeUserMenu();
+  }
+});
+
+
+/* ============================================================
+   EXPOSE KE GLOBAL (untuk onclick di HTML)
+   ============================================================ */
+window.requestBorrow = requestBorrow;
+window.approveBorrow = approveBorrow;
+window.rejectBorrow = rejectBorrow;
+window.returnBookManually = returnBookManually;
+window.addReview = addReview;
+window.showBookDetail = showBookDetail;
+window.toggleBookmark = toggleBookmark;
+window.closeModal = closeModal;
+window.navigate = navigate;
+window.logout = logout;
+window.adminDemoLogin = adminDemoLogin;
+window.openAddBookModal = openAddBookModal;
+window.addBook = addBook;
+window.editBook = editBook;
+window.saveEditBook = saveEditBook;
+window.deleteBook = deleteBook;
+window.showBookmarks = showBookmarks;
+window.toggleUserMenu = toggleUserMenu;
+
+
+/* ============================================================
+   INISIALISASI APLIKASI
+   ============================================================ */
+loadAll();
+initTheme();
+updateNavbarUI();
+renderHome();
+initParticles();
+initScrollEffect();
+
+/* Jika user sudah login dan admin, pre-render admin panel */
+if (currentUser && currentUser.isAdmin) {
+  renderAdminPanel();
+}
+</script>
+</body>
+</html>
